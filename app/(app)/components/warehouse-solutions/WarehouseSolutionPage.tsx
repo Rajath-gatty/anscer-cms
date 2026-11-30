@@ -4,6 +4,7 @@ import type {
   WarehouseSolutionPageData,
 } from "./warehouse-solutions-data";
 import { SolutionApplications } from "./sections/SolutionApplications";
+import { SolutionCaseStudies } from "./sections/SolutionCaseStudies";
 import { SolutionCta } from "./sections/SolutionCta";
 import { SolutionFaq } from "./sections/SolutionFaq";
 import { SolutionHero } from "./sections/SolutionHero";
@@ -23,6 +24,7 @@ export type WarehouseSolutionSectionKey =
   | "portfolio"
   | "applications"
   | "impact"
+  | "caseStudies"
   | "faq"
   | "cta";
 
@@ -36,6 +38,7 @@ export const defaultWarehouseSolutionSectionOrder: WarehouseSolutionSectionKey[]
     "portfolio",
     "applications",
     "impact",
+    "caseStudies",
     "faq",
     "cta",
   ];
@@ -52,6 +55,7 @@ const warehouseSolutionSections: Record<
   portfolio: SolutionPortfolio,
   applications: SolutionApplications,
   impact: SolutionImpact,
+  caseStudies: SolutionCaseStudies,
   faq: SolutionFaq,
   cta: SolutionCta,
 };

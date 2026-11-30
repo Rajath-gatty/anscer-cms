@@ -68,6 +68,50 @@ export const CaseStudies: CollectionConfig = {
       ]
     },
     {
+      name: 'industries',
+      label: 'Industries',
+      type: 'select',
+      hasMany: true,
+      admin: {
+        description: 'Industry pages this case study appears on.',
+      },
+      // Values must match the industry page slugs in industries-data.ts.
+      options: [
+        { label: 'Automotive', value: 'automotive' },
+        { label: 'FMCG', value: 'fmcg' },
+        { label: 'Food & Beverage', value: 'food-and-beverage' },
+        { label: 'Manufacturing', value: 'manufacturing' },
+        { label: 'Warehousing & 3PL', value: 'warehousing-3pl' },
+        { label: 'Electrical & Electronics', value: 'electrical-electronics' },
+        { label: 'Pharmaceuticals', value: 'pharmaceuticals' },
+        { label: 'White Goods', value: 'white-goods' },
+      ],
+    },
+    {
+      name: 'solutions',
+      label: 'Solutions',
+      type: 'select',
+      hasMany: true,
+      admin: {
+        description: 'Solution pages this case study appears on.',
+      },
+      // Values must match the slugs in warehouse-solutions-data.ts and manufacturing-solutions-data.ts.
+      options: [
+        { label: 'Case Picking', value: 'case-picking' },
+        { label: 'Put Away', value: 'put-away' },
+        { label: 'Cross Docking', value: 'cross-docking' },
+        { label: 'Line-Side Delivery', value: 'line-side-delivery' },
+        { label: 'End-of-Line Movement', value: 'end-of-line-movement' },
+        { label: 'Point-to-Point Movement', value: 'point-to-point-movement' },
+        { label: 'Work-in-Progress Movement', value: 'work-in-progress' },
+        { label: 'Finished Goods Movement', value: 'finished-goods' },
+        { label: 'Line-Side Replenishment', value: 'line-side-replenishment' },
+        { label: 'Pallet & Heavy Load Handling', value: 'pallet-and-heavy-load-handling' },
+        { label: 'Machine Tending', value: 'machine-tending' },
+        { label: 'Waste & Scrap Handling', value: 'waste-and-scrap-handling' },
+      ],
+    },
+    {
       name: 'featured',
       label: 'Featured',
       type: 'checkbox',

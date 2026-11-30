@@ -11,8 +11,8 @@ export function SolutionCta({ data }: { data: WarehouseSolutionData }) {
   return (
     <section className="relative flex min-h-[460px] items-center overflow-hidden bg-brand-navy py-16 text-white md:min-h-[clamp(420px,30vw,820px)]">
       <Image
-        src={`${imagePath}warehouse-solutions/footer-banner.jpg`}
-        alt=""
+        src={cta.image?.src ?? `${imagePath}warehouse-solutions/footer-banner.jpg`}
+        alt={cta.image?.alt ?? ""}
         fill
         quality={95}
         sizes="100vw"

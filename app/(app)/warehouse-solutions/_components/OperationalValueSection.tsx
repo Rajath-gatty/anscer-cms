@@ -1,5 +1,6 @@
 import { FadeUp } from "../../components/animation";
-import { OperationalValueShowcase } from "./OperationalValueShowcase";
+import { operationalValueItems } from "../_data/warehouse-data";
+import { AccordionImageShowcase } from "./AccordionImageShowcase";
 
 export function OperationalValueSection() {
   return (
@@ -27,7 +28,12 @@ export function OperationalValueSection() {
           </FadeUp>
         </div>
 
-        <OperationalValueShowcase />
+        <AccordionImageShowcase
+          items={operationalValueItems}
+          idPrefix="operational-value"
+          caption
+          cardClassName="border border-[#011f40]/8 bg-white"
+        />
       </div>
     </section>
   );

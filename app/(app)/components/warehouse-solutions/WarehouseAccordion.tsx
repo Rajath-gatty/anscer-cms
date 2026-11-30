@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { ChevronDownIcon, MinusIcon, PlusIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type AccordionItem = {
   title: string;
-  copy: string;
+  /** Strings render in a `<p>`; other content (e.g. lists) in a `<div>`. */
+  copy: ReactNode;
 };
 
 type WarehouseAccordionProps = {
@@ -57,6 +58,7 @@ export function WarehouseAccordion({
         const isOpen = activeIndex === index;
         const panelId = `${idPrefix}-panel-${index}`;
         const buttonId = `${idPrefix}-button-${index}`;
+        const Copy = typeof item.copy === "string" ? "p" : "div";
         const ToggleIcon = isChevron
           ? ChevronDownIcon
           : isOpen
@@ -108,14 +110,14 @@ export function WarehouseAccordion({
               )}
             >
               <div className="overflow-hidden">
-                <p
+                <Copy
                   className={cn(
                     "px-5 pb-4 text-[13px] leading-5 text-brand-charcoal md:pb-[18px] md:text-[clamp(14px,0.75vw,24px)] md:leading-[150%] 3xl:px-7 3xl:pb-6 3xl:text-[clamp(18px,0.85vw,26px)]",
                     copyClassName,
                   )}
                 >
                   {item.copy}
-                </p>
+                </Copy>
               </div>
             </div>
           </article>
