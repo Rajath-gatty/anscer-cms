@@ -11,11 +11,38 @@ import { ArrowButton } from "./SectionPrimitives";
 
 const CONTACT_HREF = "/contact-us";
 
+type NavDropdownLink = {
+  label: string;
+  href: string;
+  /** Opens in a new tab with an external-link icon. */
+  external?: boolean;
+  /** Rendered as a plain <a> (full page load), e.g. for routes served outside Next.js. */
+  plain?: boolean;
+};
+
+const softwareLinks: NavDropdownLink[] = [
+  { label: "Fleet Management", href: "/software-solutions" },
+  { label: "ACS", href: "/software-solutions/acs" },
+  { label: "Pallet Buffer", href: "/software-solutions/pallet-buffer" },
+];
+
+const companyLinks: NavDropdownLink[] = [
+  { label: "About us", href: "/about" },
+  { label: "Newsroom", href: "/newsroom" },
+  { label: "Blog", href: "/blog", plain: true },
+  { label: "Career", href: "https://career.anscer.com/jobs/Careers", external: true },
+];
+
+const companyMobileLinks: NavDropdownLink[] = [
+  ...companyLinks.slice(0, 3),
+  { label: "Careers", href: "https://career.anscer.com/jobs/Careers", external: true },
+];
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [robotsOpen, setRobotsOpen] = useState(false);
-  const [companyOpen, setCompanyOpen] = useState(false);
+  const [openMobileSection, setOpenMobileSection] = useState<string | null>(null);
   const navHref = (item: string) => {
     if (item === "Home") return "/";
     if (item === "Software") return "/software-solutions";
@@ -69,8 +96,15 @@ export function SiteHeader() {
               if (item === "Robots") {
                 return <RobotsDropdown key={pathname} active={isRobotsActive} />;
               }
-              if (item === "Company") {
-                return <CompanyDropdown key={item} active={navActive(item)} />;
+              if (item === "Software" || item === "Company") {
+                return (
+                  <NavDropdown
+                    key={item}
+                    label={item}
+                    active={navActive(item)}
+                    links={item === "Software" ? softwareLinks : companyLinks}
+                  />
+                );
               }
               return (
                 <Link
@@ -184,69 +218,19 @@ export function SiteHeader() {
                   </div>
                 );
               }
-              if (item === "Company") {
+              if (item === "Software" || item === "Company") {
                 return (
-                  <div key={item} className="border-b border-[#cfd7df] py-1">
-                    <button
-                      type="button"
-                      className={`cursor-pointer font-montserrat flex min-h-12 w-full items-center justify-between text-left ${navActive(item)
-                        ? "font-bold text-[#005ead]"
-                        : "text-[#011f40]"
-                        }`}
-                      aria-expanded={companyOpen}
-                      onClick={() => setCompanyOpen((open) => !open)}
-                    >
-                      Company
-                      <ChevronDown
-                        aria-hidden="true"
-                        className={`size-5 transition-transform ${companyOpen ? "rotate-180" : ""}`}
-                        strokeWidth={2}
-                      />
-                    </button>
-                    <div
-                      className={`grid transition-[grid-template-rows] duration-300 ${companyOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                        }`}
-                    >
-                      <div className="overflow-hidden">
-                        <div className="pb-4 pt-2 pl-2">
-                          <p className="mt-2 mb-4 text-[10px] font-montserrat font-medium uppercase tracking-wide text-[#8b96a3]">
-                            Company
-                          </p>
-                          <div className="flex flex-col gap-4 text-sm font-medium text-[#011f40] font-montserrat">
-                            <Link
-                              href="/about"
-                              onClick={closeMenu}
-                              className="cursor-pointer transition hover:text-[#005ead] font-montserrat"
-                            >
-                              About us
-                            </Link>
-                            <Link
-                              href="/newsroom"
-                              onClick={closeMenu}
-                              className="cursor-pointer transition hover:text-[#005ead] font-montserrat"
-                            >
-                              Newsroom
-                            </Link>
-                            <a
-                              href="/blog"
-                              onClick={closeMenu}
-                              className="cursor-pointer transition hover:text-[#005ead] font-montserrat"
-                            >
-                              Blog
-                            </a>
-                            <Link
-                              href="https://career.anscer.com/jobs/Careers"
-                              onClick={closeMenu}
-                              className="cursor-pointer transition hover:text-[#005ead] font-montserrat flex items-center gap-2"
-                            >
-                              Careers
-                              <ExternalLink className="size-4 text-[#011f40]" />
-                            </Link>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                  <MobileNavSection
+                    key={item}
+                    label={item}
+                    active={navActive(item)}
+                    open={openMobileSection === item}
+                    onToggle={() =>
+                      setOpenMobileSection((current) => (current === item ? null : item))
+                    }
+                    links={item === "Software" ? softwareLinks : companyMobileLinks}
+                    onNavigate={closeMenu}
+                  />
                 );
               }
               return (
@@ -374,7 +358,47 @@ function RobotsDropdown({ active }: { active: boolean }) {
   );
 }
 
-function CompanyDropdown({ active }: { active: boolean }) {
+function DropdownLinkItem({
+  link,
+  className,
+  externalClassName,
+  onNavigate,
+}: {
+  link: NavDropdownLink;
+  className: string;
+  /** Extra classes for external links, which also show an icon. */
+  externalClassName: string;
+  onNavigate: () => void;
+}) {
+  if (link.plain) {
+    return (
+      <a href={link.href} onClick={onNavigate} className={className}>
+        {link.label}
+      </a>
+    );
+  }
+  return (
+    <Link
+      href={link.href}
+      target={link.external ? "_blank" : undefined}
+      onClick={onNavigate}
+      className={link.external ? `${className} ${externalClassName}` : className}
+    >
+      {link.label}
+      {link.external && <ExternalLink className="size-4 text-[#011f40]" />}
+    </Link>
+  );
+}
+
+function NavDropdown({
+  label,
+  active,
+  links,
+}: {
+  label: string;
+  active: boolean;
+  links: NavDropdownLink[];
+}) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -397,11 +421,12 @@ function CompanyDropdown({ active }: { active: boolean }) {
     <div ref={containerRef} className="relative flex h-[60px] items-center">
       <button
         type="button"
+        aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
         className={`relative font-montserrat cursor-pointer flex h-[60px] items-center gap-1 px-0 transition-colors duration-200 hover:text-[#005ead] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[3px] after:bg-[#005ead] after:transition-transform after:duration-200 after:origin-bottom after:scale-x-0 hover:after:scale-x-100 ${open || active ? "font-bold text-[#005ead]" : "text-[#2f2f2f]"
           }`}
       >
-        Company
+        {label}
         <ChevronDown
           aria-hidden="true"
           className={`size-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
@@ -416,39 +441,78 @@ function CompanyDropdown({ active }: { active: boolean }) {
       >
         <div className="p-6">
           <p className="mb-4 text-[10px] md:text-[clamp(12px,0.6vw,18px)] font-medium uppercase font-montserrat tracking-wide text-[#9aa3ad]">
-            Company
+            {label}
           </p>
           <div className="flex flex-col text-sm md:text-[clamp(14px,0.7vw,22px)] font-medium text-[#011f40] font-montserrat">
-            <Link
-              href="/about"
-              onClick={() => setOpen(false)}
-              className="block cursor-pointer rounded-xl p-2 transition-colors hover:bg-[#011f40]/[0.05]"
-            >
-              About us
-            </Link>
-            <Link
-              href="/newsroom"
-              onClick={() => setOpen(false)}
-              className="block cursor-pointer rounded-xl p-2 transition-colors hover:bg-[#011f40]/[0.05]"
-            >
-              Newsroom
-            </Link>
-            <a
-              href="/blog"
-              onClick={() => setOpen(false)}
-              className="block cursor-pointer rounded-xl p-2 transition-colors hover:bg-[#011f40]/[0.05]"
-            >
-              Blog
-            </a>
-            <Link
-              href="https://career.anscer.com/jobs/Careers"
-              target="_blank"
-              onClick={() => setOpen(false)}
-              className="cursor-pointer rounded-xl flex justify-between group items-center w-full p-2 transition-colors hover:bg-[#011f40]/[0.05]"
-            >
-              Career
-              <ExternalLink className="size-4 text-[#011f40]" />
-            </Link>
+            {links.map((link) => (
+              <DropdownLinkItem
+                key={link.href}
+                link={link}
+                onNavigate={() => setOpen(false)}
+                className="block cursor-pointer rounded-xl w-full p-2 transition-colors hover:bg-[#011f40]/[0.05]"
+                externalClassName="flex justify-between items-center"
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MobileNavSection({
+  label,
+  active,
+  open,
+  onToggle,
+  links,
+  onNavigate,
+}: {
+  label: string;
+  active: boolean;
+  open: boolean;
+  onToggle: () => void;
+  links: NavDropdownLink[];
+  onNavigate: () => void;
+}) {
+  return (
+    <div className="border-b border-[#cfd7df] py-1">
+      <button
+        type="button"
+        className={`cursor-pointer font-montserrat flex min-h-12 w-full items-center justify-between text-left ${active
+          ? "font-bold text-[#005ead]"
+          : "text-[#011f40]"
+          }`}
+        aria-expanded={open}
+        onClick={onToggle}
+      >
+        {label}
+        <ChevronDown
+          aria-hidden="true"
+          className={`size-5 transition-transform ${open ? "rotate-180" : ""}`}
+          strokeWidth={2}
+        />
+      </button>
+      <div
+        className={`grid transition-[grid-template-rows] duration-300 ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+          }`}
+      >
+        <div className="overflow-hidden">
+          <div className="pb-4 pt-2 pl-2">
+            <p className="mt-2 mb-4 text-[10px] font-montserrat font-medium uppercase tracking-wide text-[#8b96a3]">
+              {label}
+            </p>
+            <div className="flex flex-col gap-4 text-sm font-medium text-[#011f40] font-montserrat">
+              {links.map((link) => (
+                <DropdownLinkItem
+                  key={link.href}
+                  link={link}
+                  onNavigate={onNavigate}
+                  className="cursor-pointer transition hover:text-[#005ead] font-montserrat"
+                  externalClassName="flex items-center gap-2"
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>
