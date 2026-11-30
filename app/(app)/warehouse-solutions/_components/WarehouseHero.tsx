@@ -1,13 +1,13 @@
 import Image from "next/image";
 import { FadeUp } from "../../components/animation";
-import { imagePath } from "../../components/home/assets";
 import { ArrowButton } from "../../components/home/SectionPrimitives";
+import { heroImage } from "../_data/warehouse-data";
 
 export function WarehouseHero() {
   return (
     <section className="relative min-h-[calc(100svh-60px)] overflow-hidden bg-[#011f40] text-white md:min-h-[calc(100svh-110px)]">
       <Image
-        src={`${imagePath}warehouse/hero.png`}
+        src={heroImage}
         alt=""
         fill
         priority

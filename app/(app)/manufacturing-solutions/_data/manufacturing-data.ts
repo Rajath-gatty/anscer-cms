@@ -1,29 +1,33 @@
 import { imagePath } from "../../components/home/assets";
 
-export const materialFlowImage = `${imagePath}warehouse/section-2.png`;
+const homepagePath = `${imagePath}manufacturing-solutions/homepage/`;
 
-export const challengesImage = `${imagePath}warehouse/section-3.jpg`;
+export const heroImage = `${homepagePath}hero-banner.webp`;
+
+export const materialFlowImage = `${homepagePath}overview.webp`;
+
+export const challengesImage = `${homepagePath}remove-material-movement.webp`;
 
 export const materialChallenges = [
   {
-    title: "Repetitive Material Movement",
-    copy: "Employees spend significant time transporting pallets, cartons, containers and other materials between predefined locations instead of focusing on higher-value operational activities.",
+    title: "Production Line Delays",
+    copy: "Late delivery of components, bins, and subassemblies can interrupt production flow and leave operators waiting for critical materials.",
   },
   {
-    title: "Increasing Operational Demands",
-    copy: "Growing order volumes and material movement requirements put additional pressure on existing processes and workforce capacity.",
+    title: "Scrap & Waste Handling",
+    copy: "Manual removal of scrap, rejected parts, and production waste can interrupt workflows while creating clutter and additional safety concerns.",
   },
   {
-    title: "Inconsistent Material Flow",
-    copy: "Manual transportation makes it difficult to maintain predictable movement between warehouse zones, particularly when activity levels fluctuate.",
+    title: "WIP Flow & Staging Bottlenecks",
+    copy: "Uncoordinated movement of semi-finished parts between processes can create excess WIP, floor congestion, inventory mix-ups, and downstream delays.",
   },
   {
-    title: "Resource Utilization",
-    copy: "When skilled warehouse personnel are continuously occupied with repetitive transportation, the workforce is not deployed where it delivers the greatest operational value.",
+    title: "Forklift Traffic & Safety Risks",
+    copy: "Heavy forklift movement and manual pallet handling in busy production areas increase congestion, collision risks, and workplace hazards.",
   },
   {
-    title: "Scaling Operations",
-    copy: "As warehouse requirements change, businesses need automation that adapts to new workflows, volumes and operational conditions rather than relying on rigid systems.",
+    title: "Machine Idle Time & Manual Handling",
+    copy: "Repetitive loading, unloading, and material transfer consume operator time, create ergonomic strain, and leave machines underutilized.",
   },
 ];
 
@@ -42,12 +46,13 @@ export const robotTypes = [
   },
 ];
 
+// No manufacturing image was supplied for this section yet; reuses the warehouse one.
 export const autonomousWorkflowsImage = `${imagePath}warehouse/section-4.png`;
 
 export const workflowCapabilities = [
   {
     title: "Autonomous Material Movement",
-    copy: "ANSCER robotic solutions can automate repetitive transportation between defined operational locations, reducing the need for manual movement.",
+    copy: "AMRs handle repetitive transport routes autonomously, keeping materials moving between critical process points without continuous manual intervention.",
   },
   {
     title: "Workflow Orchestration",
@@ -90,6 +95,7 @@ export const facilityFeatures = [
   },
 ];
 
+// No manufacturing floor-layout image was supplied yet; reuses the warehouse one.
 export const manufacturingWorkflowMapImage = `${imagePath}warehouse/section-5.png`;
 
 export type ManufacturingWorkflow = {
@@ -103,184 +109,221 @@ export type ManufacturingWorkflow = {
   href: string;
 };
 
+const solutionsPath = "/manufacturing-solutions";
 const arSeries = "/products/ar";
-const psr2000 = { name: "PSR 2000", href: "/products/psr/psr2000" };
+const arWith = (attachment: string) => ({
+  name: `AR Series + ${attachment}`,
+  href: arSeries,
+});
 const lbr500 = { name: "LBR 500", href: "/products/psr/lbr500" };
-const arRollerConveyor = { name: "AR Series + Roller Conveyor", href: arSeries };
-const arBeltConveyor = { name: "AR Series + Belt Conveyor", href: arSeries };
+const psr2000 = { name: "PSR 2000", href: "/products/psr/psr2000" };
+const psrG2g = { name: "PSR G2G", href: "/products/psr/psrg2g" };
 
+// Recommended robots match the product portfolio on each solution page.
 export const manufacturingWorkflows: ManufacturingWorkflow[] = [
   {
-    id: "case-picking",
-    label: "Case Picking",
-    title: "Case Picking",
-    subtitle: "Automate the movement of full cases and cartons",
-    copy: "Move picked cases between picking, staging, replenishment and shipping areas without relying entirely on manual transportation.",
-    steps: ["Pick", "Transport", "Staging / Shipping / Replenishment"],
-    robots: [arRollerConveyor, arBeltConveyor],
-    href: "/contact-us",
-  },
-  {
-    id: "put-away",
-    label: "Put Away",
-    title: "Put Away",
-    subtitle: "Automate the movement of received goods into storage",
-    copy: "Move received goods from inbound areas to designated storage locations while supporting a more consistent put-away process.",
-    steps: ["Receiving", "Storage Assignment", "Transport", "Storage"],
-    robots: [psr2000],
-    href: "/contact-us",
-  },
-  {
-    id: "cross-docking",
-    label: "Cross Docking",
-    title: "Cross Docking",
-    subtitle: "Move incoming goods directly toward outbound shipments",
-    copy: "Automate the movement of goods from inbound areas toward outbound shipments with minimal or no long-term storage.",
-    steps: ["Inbound", "Transfer", "Outbound"],
-    robots: [{ name: "PSR G2G", href: "/products/psr/psrg2g" }],
-    href: "/contact-us",
-  },
-  {
-    id: "line-side-delivery",
-    label: "Line-Side Delivery",
-    title: "Line-Side Delivery",
-    subtitle: "Deliver the right materials to production at the right time",
-    copy: "Automate the movement of materials, components and subassemblies from warehouse or storage areas directly to production lines or workstations.",
-    steps: ["Storage", "Transport", "Production Line / Workstation"],
+    id: "line-side-replenishment",
+    label: "Line-side replenishment",
+    title: "Line-Side Replenishment",
+    subtitle: "Keep production supplied with the materials it needs",
+    copy: "Deliver materials, components, totes, and subassemblies directly to assembly stations to maintain uninterrupted production.",
+    steps: ["Facility", "Autonomous Transport", "Assembly Station"],
     robots: [
+      arWith("Auto Tugger"),
+      arWith("Manual Tugger"),
+      arWith("Shelf Lifter"),
       lbr500,
-      { name: "AR Series + Shelf Lifter", href: arSeries },
-      { name: "AR 250 + CLT", href: "/products/ar/ar250" },
     ],
-    href: "/contact-us",
+    href: `${solutionsPath}/line-side-replenishment`,
   },
   {
-    id: "end-of-line",
-    label: "End-of-Line Movement",
-    title: "End-of-Line Movement",
-    subtitle: "Move finished goods from production toward their next destination",
-    copy: "Automate the movement of finished goods from production or packaging lines toward staging, inspection, storage, shipping or cross-docking areas.",
-    steps: ["Production / Packaging", "Staging / Inspection", "Storage / Shipping"],
-    robots: [psr2000],
-    href: "/contact-us",
+    id: "finished-goods",
+    label: "Finished goods movement",
+    title: "Finished Goods Movement",
+    subtitle: "Move completed products from production to their next destination",
+    copy: "Transport completed products and pallets from end-of-line packaging to staging, quality inspection, storage, or dispatch areas.",
+    steps: ["Production Line / Packaging", "Staging", "Warehouse"],
+    robots: [
+      arWith("Pallet Lifter"),
+      arWith("Auto Tugger"),
+      arWith("Manual Tugger"),
+      psr2000,
+    ],
+    href: `${solutionsPath}/finished-goods`,
   },
   {
     id: "work-in-progress",
-    label: "Work-in-Progress Movement",
-    title: "Work-in-Progress Movement",
+    label: "Work-in-progress transport",
+    title: "Work-in-Progress Transport",
     subtitle: "Keep materials moving between production stages",
-    copy: "Automate the transportation of semi-finished goods, components and materials between production stages, workstations, assembly areas and processing locations.",
-    steps: ["Production Stage", "Autonomous Transfer", "Next Stage"],
-    robots: [lbr500],
-    href: "/contact-us",
+    copy: "Move partially completed components, bins, totes, or racks between assembly stages, machining cells, and testing buffers.",
+    steps: ["Production Cell", "Autonomous Transport", "Next Stage / Buffer Zone"],
+    robots: [arWith("Cobot"), arWith("Roller Conveyor"), arWith("Belt Conveyor")],
+    href: `${solutionsPath}/work-in-progress`,
   },
   {
-    id: "point-to-point",
-    label: "Point-to-Point Transfer",
-    title: "Point-to-Point Transfer",
-    subtitle: "Automate repetitive movement between defined locations",
-    copy: "Move materials, components, pallets, carts or finished goods directly between defined locations such as storage, staging, inspection, packaging and shipping areas.",
-    steps: ["Source", "Autonomous Transport", "Destination"],
-    robots: [arRollerConveyor, arBeltConveyor],
-    href: "/contact-us",
+    id: "pallet-and-heavy-load-handling",
+    label: "Pallet & Heavy Load handling",
+    title: "Pallet & Heavy Load Handling",
+    subtitle: "Automate pallet movement across production and storage areas",
+    copy: "Automate heavy material, raw component, and heavy pallet transport between storage, production, and staging zones.",
+    steps: ["Storage / Inbound", "Transport", "Production / Staging Area"],
+    robots: [
+      arWith("Pallet Lifter"),
+      psrG2g,
+      { name: "PSR 1000R", href: "/products/psr/psr1000r" },
+      psr2000,
+      { name: "PLR 1000 e", href: "/products" },
+      { name: "GPR 1000", href: "/products/psr/gpr1000" },
+    ],
+    href: `${solutionsPath}/pallet-and-heavy-load-handling`,
+  },
+  {
+    id: "machine-tending",
+    label: "Machine tending",
+    title: "Machine Tending",
+    subtitle: "Keep machines supplied and production cycles moving",
+    copy: "Automate loading raw materials into CNC machines, presses, or molding systems and unloading finished parts using cobot arms.",
+    steps: [
+      "Staging / Storage",
+      "Cell Transport",
+      "Automated Cobot Loading / Unloading",
+      "Next Process",
+    ],
+    robots: [arWith("Cobot")],
+    href: `${solutionsPath}/machine-tending`,
+  },
+  {
+    id: "waste-and-scrap-handling",
+    label: "Waste & scrap handling",
+    title: "Waste & Scrap Handling",
+    subtitle: "Move production waste away from work areas automatically",
+    copy: "Collect scrap bins, industrial waste, and rejected parts from production lines and convey them to disposal or recycling zones.",
+    steps: [
+      "Production Machine",
+      "Automatic Load",
+      "Transport",
+      "Disposal / Recycling Conveyor",
+    ],
+    robots: [
+      arWith("Shelf Lifter"),
+      psrG2g,
+      { name: "ATR 1000", href: "/products/ar/atr1000" },
+    ],
+    href: `${solutionsPath}/waste-and-scrap-handling`,
   },
 ];
 
-export const operationalValueImage = `${imagePath}warehouse/section-6.png`;
+export const operationalValueImage = `${homepagePath}turn-manufacturing-automation.webp`;
+
+/** Item shown open on load; the design expands "Maximize Equipment Utilization". */
+export const operationalValueDefaultIndex = 1;
 
 export const operationalValueItems = [
   {
+    // TODO(copy): warehouse body carried over until manufacturing copy is supplied.
     title: "Improve Material Flow",
     copy: "Automate repetitive movements between operational areas to support a more continuous and coordinated flow of materials.",
   },
   {
-    title: "Reduce Repetitive Manual Work",
-    copy: "Move routine transportation activities to autonomous systems, allowing warehouse teams to focus on activities that require greater human focus.",
+    title: "Maximize Equipment Utilization",
+    copy: "Eliminate machine idle time by automating parts loading/unloading and line replenishment cycles.",
   },
   {
-    title: "Improve Operational Consistency",
-    copy: "Create predictable workflows for recurring material movements across defined warehouse processes.",
+    title: "Enhance Workplace Safety",
+    copy: "Reduce forklift traffic and heavy manual lifting in high-density worker areas, decreasing collision and strain risks.",
   },
   {
-    title: "Support Higher Operational Demands",
-    copy: "Automation can help operations handle changing movement requirements without relying solely on additional manual transportation resources.",
+    title: "Establish Predictable Cycle Times",
+    copy: "Standardize material delivery intervals to maintain consistent process execution and lean manufacturing standards.",
   },
   {
-    title: "Scale With Your Operation",
-    copy: "Expand automation from individual workflows to broader material movement as warehouse requirements grow.",
+    title: "Optimize Floor & Storage Space",
+    copy: "Prevent material overstocking at workstations by implementing just-in-time delivery workflows.",
+  },
+  {
+    title: "Reallocate Labor to High-Value Tasks",
+    copy: "Transition operators from manual transport duties to skilled manufacturing and quality control activities.",
   },
 ];
 
-const industriesPath = `${imagePath}warehouse/section-7/`;
+const industriesPath = `${homepagePath}industries/`;
 
 export const manufacturingIndustries = [
   {
-    title: "Warehousing & 3PL",
-    copy: "Automate the repetitive movement associated with storage, picking, staging, cross docking and outbound operations. Case picking, put away, cross docking and point-to-point transfer run as autonomous workflows between defined zones.",
-    image: `${industriesPath}3pl.jpg`,
-    imageAlt: "High-bay warehouse racking stocked with palletised goods",
-    href: "/contact-us",
+    title: "Manufacturing",
+    copy: "Autonomous robots automate line-side replenishment, WIP transport, machine tending, pallet handling, finished-goods movement, and waste handling. These workflows reduce material delays and manual handling while keeping production lines supplied.",
+    image: `${industriesPath}manufacturing.jpg`,
+    imageAlt: "Technician assembling machined parts at a manufacturing workstation",
+    href: "/industries/manufacturing",
     featured: true,
   },
   {
     title: "Automotive",
     copy: "Support component movement, line-side delivery, work-in-progress transportation and finished-goods movement. Line-side delivery and work-in-progress workflows keep production stations supplied between stages.",
     image: `${industriesPath}automotive.jpg`,
-    imageAlt: "Robotic arms working on an automotive assembly line",
-    href: "/contact-us",
+    imageAlt: "Robotic arms welding a car body on an automotive assembly line",
+    href: "/industries/automotive",
   },
   {
     title: "Electrical & Electronics",
     copy: "Automate the movement of components, cartons and finished products across warehouse and production environments. Line-side delivery and end-of-line movement workflows connect storage, production and shipping.",
-    image: `${industriesPath}electrical.png`,
-    imageAlt: "Circuit boards moving along an electronics production line",
-    href: "/contact-us",
+    image: `${industriesPath}electricals-and-electronics.jpg`,
+    imageAlt: "Circuit boards moving through an automated electronics production line",
+    href: "/industries/electrical-electronics",
   },
   {
-    title: "Pharmaceuticals",
-    copy: "Support controlled and consistent material movement between relevant operational areas. Put away and point-to-point transfer workflows run on defined routes between zones.",
-    image: `${industriesPath}pharma.jpg`,
-    imageAlt: "Medicine bottles on a pharmaceutical packaging conveyor",
-    href: "/contact-us",
+    title: "FMCG",
+    copy: "Supports line-side replenishment, WIP transport, machine tending, pallet handling, finished-goods movement, and waste handling. These workflows reduce bottlenecks and manual tasks.",
+    image: `${industriesPath}fmcg.webp`,
+    imageAlt: "FMCG warehouse with racks of packaged consumer goods and staged pallets",
+    href: "/industries/fmcg",
   },
   {
-    title: "White Goods",
-    copy: "Automate material movement across appliance manufacturing operations, thus reducing production delay and bottlenecks while maintaining a continuous flow across production unit.",
-    image: `${industriesPath}white-goods.jpg`,
-    imageAlt: "Robotic arm assembling appliance components",
-    href: "/contact-us",
+    title: "Food & Beverage",
+    copy: "Enable consistent material flow through material replenishment, WIP transfer, pallet handling, and waste transport, reducing manual handling across production areas.",
+    image: `${industriesPath}food-and-beverage.jpg`,
+    imageAlt: "Bottles of juice moving along a bottling line conveyor",
+    href: "/industries/food-and-beverage",
   },
 ];
 
-export const operationFitImage = `${imagePath}warehouse/section-8.png`;
+export const operationFitImage = `${homepagePath}build-manufacturing-automation.webp`;
 
 export const operationFitPillars = [
   {
-    title: "Solution-Led Approach",
-    copy: "Start with the operational challenge and workflow, then identify the appropriate automation strategy.",
+    title: "Workflow-led automation",
+    copy: "Start with the production challenge and material flow, then identify the right automation approach.",
   },
   {
-    title: "Modular Robotics",
-    copy: "Select and configure robotic solutions based on payload, material type and movement requirements.",
+    title: "Flexible robotic solutions",
+    copy: "Select robotic solutions based on payload, material type, movement requirements and operating environment.",
   },
   {
-    title: "Intelligent Software",
-    copy: "Coordinate robots, missions, workflows and fleet operations through an integrated software ecosystem.",
+    title: "Integrated software ecosystem",
+    copy: "Combine robotic execution, fleet management and workflow orchestration within a connected automation architecture.",
   },
   {
-    title: "Integration",
-    copy: "Connect automation with existing operational and enterprise systems where required.",
+    title: "Production workflow integration",
+    copy: "Connect robotic movement with machines, workstations, conveyors and operational systems where required.",
   },
   {
-    title: "Scalability",
-    copy: "Start with individual workflows and progressively expand automation across the operation.",
+    title: "Scalable automation",
+    copy: "Automate one workflow, then progressively expand autonomous movement across the manufacturing operation",
   },
   {
-    title: "Global Capability",
-    copy: "ANSCER develops automation solutions designed for modern industrial and warehouse environments globally.",
+    title: "Industrial-ready approach",
+    copy: "ANSCER develops automation around real manufacturing environments, operational requirements and changing production needs.",
   },
 ];
 
+export const caseStudies = {
+  title: "See How Automation Solves Real Material Movement Challenges",
+  // Enable once a /case-studies listing page exists.
+  // viewAll: { label: "View all case studies", href: "/case-studies" },
+};
+
+// The design lists these same questions; manufacturing-specific FAQs are pending.
 export const manufacturingFaqs = [
   {
     question: "What warehouse workflows can ANSCER automate?",

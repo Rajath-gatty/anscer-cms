@@ -7,12 +7,12 @@ import {
 
 export function OperationFitSection() {
   return (
-    <section className="border-b border-[#2f9bea] bg-[#fafafa] py-12 md:py-16 3xl:py-20 4xl:py-28">
+    <section className="bg-[#fafafa] py-12 md:py-16 3xl:py-20 4xl:py-28">
       <div className="site-container">
         <div className="grid gap-6 lg:grid-cols-2 lg:gap-16">
           <FadeUp>
             <h2 className="text-[28px] font-bold leading-tight text-[#011f40] md:text-[clamp(40px,2.4vw,80px)]">
-              Build Warehouse Automation Around the Way Your Operation Works
+              Build Manufacturing Automation Around Your Production Process
             </h2>
           </FadeUp>
           <FadeUp
@@ -20,12 +20,14 @@ export function OperationFitSection() {
             className="space-y-4 text-sm leading-6 text-brand-charcoal md:text-[clamp(16px,0.8vw,30px)] md:leading-[150%] 3xl:text-[clamp(20px,0.9vw,28px)]"
           >
             <p>
-              Warehouse automation should fit the operational environment rather
-              than forcing businesses to completely redesign the way they work.
+              Manufacturing automation needs to work within the existing
+              production environment while remaining flexible enough to support
+              changing workflows.
             </p>
             <p>
-              ANSCER combines robotics, software and workflow intelligence to
-              create automation around specific material movement requirements.
+              ANSCER combines robotics, intelligent software and workflow
+              orchestration to build autonomous material movement around the way
+              each manufacturing operation works.
             </p>
           </FadeUp>
         </div>
@@ -34,11 +36,11 @@ export function OperationFitSection() {
           <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] bg-[#dce7ef] sm:aspect-[16/7] lg:aspect-[27/8]">
             <Image
               src={operationFitImage}
-              alt="ANSCER AGV 100 automated guided vehicle on a warehouse floor"
+              alt="Line-up of ANSCER autonomous mobile robots, pallet stackers and AGVs"
               fill
               quality={95}
               sizes="100vw"
-              className="object-cover object-[60%_78%]"
+              className="object-cover"
             />
           </div>
         </FadeUp>

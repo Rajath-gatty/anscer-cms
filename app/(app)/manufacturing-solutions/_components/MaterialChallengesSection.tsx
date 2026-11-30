@@ -9,17 +9,19 @@ export function MaterialChallengesSection() {
         <div className="grid gap-6 lg:grid-cols-2 lg:gap-16">
           <FadeUp>
             <h2 className="text-[28px] font-bold leading-tight text-[#011f40] md:text-[clamp(40px,2.4vw,80px)]">
-              Overcome the Material Movement Challenges Holding Your Warehouse
-              Back
+              Remove the Material Movement Bottlenecks Affecting Your
+              Manufacturing Facility
             </h2>
           </FadeUp>
           <FadeUp delay={0.08}>
             <p className="text-sm leading-6 text-brand-charcoal md:text-[clamp(16px,0.8vw,30px)] md:leading-[150%] 3xl:text-[clamp(20px,0.9vw,28px)]">
-              Warehouse efficiency depends on more than picking and packing. The
-              movement of materials between operational areas has a direct
-              impact on productivity, throughput and the utilization of
-              warehouse teams. As operations grow, repetitive transportation
-              tasks become increasingly difficult to manage manually.
+              Plant productivity involves more than machining speed and
+              assembly output. Inconsistent material supply, manual handling
+              risks, and poor inventory visibility introduce costly delays and
+              safety hazards across the factory floor. Efficient movement of
+              raw materials, components and work-in-progress between production
+              stages is essential to maintaining a smooth, uninterrupted
+              manufacturing flow.
             </p>
           </FadeUp>
         </div>
@@ -28,7 +30,7 @@ export function MaterialChallengesSection() {
           <FadeUp className="relative aspect-[4/3] overflow-hidden rounded-[10px] bg-[#dce7ef] md:col-span-2 lg:col-span-1 lg:row-span-3 lg:aspect-auto">
             <Image
               src={challengesImage}
-              alt="Forklift carrying a pallet of cartons between warehouse racks"
+              alt="ANSCER AGV 100 carrying a bin across a production floor"
               fill
               quality={95}
               sizes="(max-width: 1024px) 100vw, 35vw"

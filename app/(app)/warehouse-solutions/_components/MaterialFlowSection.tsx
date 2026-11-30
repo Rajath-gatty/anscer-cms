@@ -6,7 +6,7 @@ export function MaterialFlowSection() {
   return (
     <section
       id="explore"
-      className="scroll-mt-32 border-b border-[#2f9bea] bg-[#fafafa] py-12 md:py-16 3xl:py-20 4xl:py-28"
+      className="scroll-mt-32 bg-[#fafafa] py-12 md:py-16 3xl:py-20 4xl:py-28"
     >
       <div className="site-container">
         <div className="grid gap-6 lg:grid-cols-2 lg:gap-16">
@@ -35,7 +35,7 @@ export function MaterialFlowSection() {
             <div className="relative aspect-[575/375] overflow-hidden rounded-[10px] bg-[#dce7ef]">
               <Image
                 src={materialFlowImage}
-                alt="ANSCER engineer monitoring AR 250, LBR 500 and PSR 2000 robots on a tablet in a warehouse"
+                alt="ANSCER PSR 2000 and AR 250 robots moving materials through a warehouse"
                 fill
                 quality={95}
                 sizes="(max-width: 1024px) 100vw, 50vw"

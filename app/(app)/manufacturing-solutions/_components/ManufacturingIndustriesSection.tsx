@@ -42,7 +42,7 @@ export function ManufacturingIndustriesSection() {
         <div className="grid gap-6 lg:grid-cols-2 lg:gap-16">
           <FadeUp>
             <h2 className="text-[28px] font-bold leading-tight text-[#011f40] md:text-[clamp(40px,2.4vw,80px)]">
-              Adapt Warehouse Automation to Different Industries and Operations
+              Manufacturing Automation Across Diverse Industrial Environments
             </h2>
           </FadeUp>
           <FadeUp
@@ -50,14 +50,13 @@ export function ManufacturingIndustriesSection() {
             className="space-y-4 text-sm leading-6 text-brand-charcoal md:text-[clamp(16px,0.8vw,30px)] md:leading-[150%] 3xl:text-[clamp(20px,0.9vw,28px)]"
           >
             <p>
-              Material movement requirements vary significantly across
-              industries. The same automation approach cannot always be applied
-              in the same way to every facility.
+              Manufacturing workflows vary by product, process, material and
+              production model.
             </p>
             <p>
-              ANSCER&apos;s workflow-led approach allows warehouse automation to
-              be configured around the materials, processes and operational
-              requirements of different industries.
+              ANSCER&apos;s workflow-led approach allows autonomous material
+              movement to be configured around different manufacturing
+              requirements.
             </p>
           </FadeUp>
         </div>

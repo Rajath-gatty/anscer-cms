@@ -4,15 +4,20 @@ import { useState } from "react";
 import Image from "next/image";
 import { FadeUp } from "../../components/animation";
 import {
+  operationalValueDefaultIndex,
   operationalValueImage,
   operationalValueItems,
 } from "../_data/manufacturing-data";
 import { ManufacturingAccordion } from "./ManufacturingAccordion";
 
 export function OperationalValueShowcase() {
-  const [activeIndex, setActiveIndex] = useState<number | null>(0);
+  const [activeIndex, setActiveIndex] = useState<number | null>(
+    operationalValueDefaultIndex,
+  );
   // Keep the last opened title on the image when every item is collapsed.
-  const [captionIndex, setCaptionIndex] = useState(0);
+  const [captionIndex, setCaptionIndex] = useState(
+    operationalValueDefaultIndex,
+  );
 
   const handleChange = (index: number | null) => {
     setActiveIndex(index);
@@ -25,7 +30,7 @@ export function OperationalValueShowcase() {
         <div className="relative aspect-[4/3] h-full overflow-hidden rounded-[10px] bg-[#dce7ef] lg:aspect-auto lg:min-h-[420px]">
           <Image
             src={operationalValueImage}
-            alt="ANSCER AR 250 robot carrying a stacked pallet through a warehouse aisle"
+            alt="ANSCER AR 250 robot carrying a stacked pallet through a storage aisle"
             fill
             quality={95}
             sizes="(max-width: 1024px) 100vw, 50vw"

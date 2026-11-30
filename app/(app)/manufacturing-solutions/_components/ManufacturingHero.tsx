@@ -1,13 +1,13 @@
 import Image from "next/image";
 import { FadeUp } from "../../components/animation";
-import { imagePath } from "../../components/home/assets";
 import { ArrowButton } from "../../components/home/SectionPrimitives";
+import { heroImage } from "../_data/manufacturing-data";
 
 export function ManufacturingHero() {
   return (
     <section className="relative min-h-[calc(100svh-60px)] overflow-hidden bg-[#011f40] text-white md:min-h-[calc(100svh-110px)]">
       <Image
-        src={`${imagePath}warehouse/hero.png`}
+        src={heroImage}
         alt=""
         fill
         priority
@@ -18,11 +18,11 @@ export function ManufacturingHero() {
       <div className="site-container relative z-10 flex min-h-[calc(100svh-60px)] flex-col justify-center py-16 md:min-h-[calc(100svh-110px)]">
         <FadeUp>
           <h1 className="max-w-[14em] text-[40px] font-bold leading-[1.12] text-white md:text-[clamp(48px,4vw,80px)] md:leading-[1.15]">
-            Automate Your Warehouse With Smarter Material Movement
+            Automate Material Flow Across Manufacturing Operations
           </h1>
           <p className="mt-5 max-w-[560px] text-sm font-medium leading-[1.5] text-[#fafafa] md:text-[clamp(16px,0.8vw,30px)] 3xl:max-w-[720px] 3xl:text-[clamp(20px,0.9vw,28px)] 4xl:max-w-[820px]">
-            Autonomous mobile robots, pallet stackers and AGVs that move cases,
-            pallets and trolleys across your warehouse.
+            Automate the movement of cases, pallets and trolleys across your
+            manufacturing unit with AMRs, pallet stackers and AGVs.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <ArrowButton target="/contact-us" className="h-[46px] px-5">

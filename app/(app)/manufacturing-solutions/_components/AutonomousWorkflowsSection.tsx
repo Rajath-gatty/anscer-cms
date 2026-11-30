@@ -14,7 +14,7 @@ export function AutonomousWorkflowsSection() {
         <div className="grid gap-6 lg:grid-cols-2 lg:gap-16">
           <FadeUp>
             <h2 className="text-[28px] font-bold leading-tight text-[#011f40] md:text-[clamp(40px,2.4vw,80px)]">
-              Turn Repetitive Warehouse Movement Into Autonomous Workflows
+              Turn Manufacturing Material Flow Into Autonomous Workflows
             </h2>
           </FadeUp>
           <FadeUp
@@ -22,15 +22,15 @@ export function AutonomousWorkflowsSection() {
             className="space-y-4 text-sm leading-6 text-brand-charcoal md:text-[clamp(16px,0.8vw,30px)] md:leading-[150%] 3xl:text-[clamp(20px,0.9vw,28px)]"
           >
             <p>
-              Effective warehouse automation is about more than deploying
-              robots. The robots need to become part of the operational
-              workflow — understanding what needs to move, where it needs to go
-              and how that movement fits into the wider process.
+              Manufacturing automation is not simply about moving robots around
+              a facility. Robots need to understand what needs to move, where it
+              needs to go, when it is required and how the movement fits into
+              the production process.
             </p>
             <p>
-              ANSCER combines robotics, fleet intelligence, workflow
-              orchestration and system integration to transform material
-              movement requirements into coordinated autonomous workflows.
+              ANSCER combines autonomous robotics, fleet intelligence and
+              workflow orchestration to coordinate material movement across
+              manufacturing environments.
             </p>
           </FadeUp>
         </div>
@@ -40,7 +40,7 @@ export function AutonomousWorkflowsSection() {
             <div className="relative aspect-[3/2] h-full overflow-hidden rounded-[10px] bg-[#dce7ef] lg:aspect-auto lg:min-h-[400px]">
               <Image
                 src={autonomousWorkflowsImage}
-                alt="Hands holding a tablet showing ANSCER robot utilization analytics in a warehouse"
+                alt="Hands holding a tablet showing ANSCER robot utilization analytics"
                 fill
                 quality={95}
                 sizes="(max-width: 1024px) 100vw, 50vw"

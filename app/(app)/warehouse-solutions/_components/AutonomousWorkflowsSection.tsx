@@ -1,11 +1,9 @@
-import Image from "next/image";
 import { FadeUp } from "../../components/animation";
 import {
-  autonomousWorkflowsImage,
   facilityFeatures,
   workflowCapabilities,
 } from "../_data/warehouse-data";
-import { WarehouseAccordion } from "../../components/warehouse-solutions/WarehouseAccordion";
+import { AccordionImageShowcase } from "./AccordionImageShowcase";
 
 export function AutonomousWorkflowsSection() {
   return (
@@ -35,27 +33,10 @@ export function AutonomousWorkflowsSection() {
           </FadeUp>
         </div>
 
-        <div className="mt-8 grid gap-6 md:mt-10 lg:grid-cols-2 lg:gap-6 3xl:gap-8">
-          <FadeUp className="h-full">
-            <div className="relative aspect-[3/2] h-full overflow-hidden rounded-[10px] bg-[#dce7ef] lg:aspect-auto lg:min-h-[400px]">
-              <Image
-                src={autonomousWorkflowsImage}
-                alt="Hands holding a tablet showing ANSCER robot utilization analytics in a warehouse"
-                fill
-                quality={95}
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-          </FadeUp>
-
-          <FadeUp delay={0.1}>
-            <WarehouseAccordion
-              items={workflowCapabilities}
-              idPrefix="workflow-capability"
-            />
-          </FadeUp>
-        </div>
+        <AccordionImageShowcase
+          items={workflowCapabilities}
+          idPrefix="workflow-capability"
+        />
 
         <FadeUp className="mt-6 rounded-[14px] border border-[#011f40]/10 bg-white p-6 md:p-8 3xl:mt-8 3xl:p-10">
           <h3 className="text-xl font-medium text-[#011f40] md:text-[clamp(20px,1.05vw,34px)]">

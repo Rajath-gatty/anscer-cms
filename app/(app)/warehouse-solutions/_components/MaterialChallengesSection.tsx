@@ -28,7 +28,7 @@ export function MaterialChallengesSection() {
           <FadeUp className="relative aspect-[4/3] overflow-hidden rounded-[10px] bg-[#dce7ef] md:col-span-2 lg:col-span-1 lg:row-span-3 lg:aspect-auto">
             <Image
               src={challengesImage}
-              alt="Forklift carrying a pallet of cartons between warehouse racks"
+              alt="ANSCER robot towing a cart through a busy warehouse"
               fill
               quality={95}
               sizes="(max-width: 1024px) 100vw, 35vw"

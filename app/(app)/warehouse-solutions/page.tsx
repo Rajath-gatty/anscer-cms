@@ -5,6 +5,7 @@ import { ExpertCtaBanner } from "./_components/ExpertCtaBanner";
 import { OperationFitSection } from "./_components/OperationFitSection";
 import { OperationalValueSection } from "./_components/OperationalValueSection";
 import { MaterialFlowSection } from "./_components/MaterialFlowSection";
+import { WarehouseCaseStudies } from "./_components/WarehouseCaseStudies";
 import { WarehouseFaqSection } from "./_components/WarehouseFaqSection";
 import { WarehouseCta } from "./_components/WarehouseCta";
 import { WarehouseHero } from "./_components/WarehouseHero";
@@ -22,13 +23,14 @@ export default function WarehousePage() {
     <main className="bg-[#fafafa] text-[#011f40]">
       <WarehouseHero />
       <MaterialFlowSection />
-      <AutonomousWorkflowsSection />
-      <OperationalValueSection />
       <MaterialChallengesSection />
+      <AutonomousWorkflowsSection />
       <ExpertCtaBanner />
       <WarehouseWorkflowsSection />
+      <OperationalValueSection />
       <WarehouseIndustriesSection />
       <OperationFitSection />
+      <WarehouseCaseStudies />
       <WarehouseFaqSection />
       <WarehouseCta />
     </main>

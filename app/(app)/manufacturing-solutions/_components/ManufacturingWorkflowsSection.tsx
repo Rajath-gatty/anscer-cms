@@ -46,8 +46,7 @@ export function ManufacturingWorkflowsSection() {
         <div className="grid gap-6 lg:grid-cols-2 lg:gap-16">
           <FadeUp>
             <h2 className="text-[28px] font-bold leading-tight text-[#011f40] md:text-[clamp(40px,2.4vw,80px)]">
-              Automate the Warehouse Workflows That Matter Most to Your
-              Operation
+              Automate Key Manufacturing Workflows Across Your Plant Floor
             </h2>
           </FadeUp>
           <FadeUp
@@ -55,15 +54,14 @@ export function ManufacturingWorkflowsSection() {
             className="space-y-4 text-sm leading-6 text-brand-charcoal md:text-[clamp(16px,0.8vw,30px)] md:leading-[150%] 3xl:text-[clamp(20px,0.9vw,28px)]"
           >
             <p>
-              Every warehouse has different materials, layouts, processes and
-              movement requirements. The right automation strategy therefore
-              starts with identifying the workflows where autonomous material
-              movement creates the greatest operational value.
+              Every manufacturing facility operates under unique process
+              constraints, cycle times, material requirements, and physical
+              layouts.
             </p>
             <p>
-              ANSCER supports multiple warehouse workflows, from moving cases
-              and pallets to transferring materials between warehouse and
-              production environments.
+              ANSCER targets the critical intralogistics workflows that drive
+              plant performance and keep materials moving efficiently across
+              production stages.
             </p>
           </FadeUp>
         </div>
@@ -71,7 +69,7 @@ export function ManufacturingWorkflowsSection() {
         <FadeUp delay={0.12}>
           <div
             role="tablist"
-            aria-label="Warehouse workflows"
+            aria-label="Manufacturing workflows"
             className="-mx-6 mt-8 flex gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none] md:mx-0 md:mt-10 md:flex-wrap md:px-0 [&::-webkit-scrollbar]:hidden 3xl:gap-3"
           >
             {manufacturingWorkflows.map((workflow, index) => {
@@ -109,7 +107,7 @@ export function ManufacturingWorkflowsSection() {
             <div className="relative aspect-[665/485] overflow-hidden rounded-[10px] bg-[#f0f0f0]">
               <Image
                 src={manufacturingWorkflowMapImage}
-                alt={`Warehouse floor layout showing the ${active.title.toLowerCase()} workflow`}
+                alt={`Facility layout showing the ${active.title.toLowerCase()} workflow`}
                 fill
                 sizes="(max-width: 1024px) 100vw, 55vw"
                 className="object-cover"

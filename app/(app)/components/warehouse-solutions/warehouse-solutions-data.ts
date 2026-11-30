@@ -89,6 +89,11 @@ export type WarehouseSolutionData = {
     title: string;
     items: { title: string; copy: string }[];
   };
+  /** CMS case studies tagged with this page's slug under "Solutions". */
+  caseStudies: {
+    title: string;
+    viewAll?: { label: string; href: string };
+  };
   faq: {
     title: string;
     items: { question: string; answer: string }[];
@@ -98,6 +103,8 @@ export type WarehouseSolutionData = {
     copy: string;
     label: string;
     href: string;
+    /** Background; defaults to the warehouse robot line-up. */
+    image?: WarehouseSolutionImage;
   };
 };
 
@@ -120,7 +127,7 @@ const endOfLinePath = `${imagePath}warehouse-solutions/end-of-line-movement/`;
 const pointToPointPath = `${imagePath}warehouse-solutions/point-to-point-movement/`;
 const workInProgressPath = `${imagePath}warehouse-solutions/work-in-progress/`;
 
-const sharedStats: WarehouseSolutionStat[] = [
+export const sharedStats: WarehouseSolutionStat[] = [
   { value: "50+", label: "Warehouse Deployments" },
   { value: "60+", label: "Manufacturing Deployments" },
   { value: "100+", label: "AMRs Installed" },
