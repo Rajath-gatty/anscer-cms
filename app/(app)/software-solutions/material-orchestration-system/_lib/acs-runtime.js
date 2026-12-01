@@ -1,6 +1,6 @@
 /* eslint-disable */
 // @ts-nocheck
-// Interactive behaviour of the ANSCER Control System page, ported from the standalone page script.
+// Interactive behaviour of the ANSCER Material Orchestration System page, ported from the standalone page script.
 // It drives the server-rendered markup inside `root` and returns a cleanup that stops every
 // animation loop, timer, observer and listener it started.
 export function initAcs(root) {
@@ -56,7 +56,7 @@ const svgI=(k,col)=>`<svg viewBox="0 0 32 32" fill="none" stroke="${col||'var(--
 /* ---------- End-to-end flow ---------- */
 const E2E=[
  {k:'request',t:'Request',s:'Host or line',d:'A material request arrives from MES, WMS, ERP or MCS, or from a line-side call button.',m:['Host Integration']},
- {k:'order',t:'Transport order',s:'Demand checked',d:'ACS checks material availability, production demand, destination readiness and priority, then creates a transport order.',m:['Transport Order Manager','Material & Load Manager','Zone Orchestration']},
+ {k:'order',t:'Transport order',s:'Demand checked',d:'ANSCER MOS checks material availability, production demand, destination readiness and priority, then creates a transport order.',m:['Transport Order Manager','Material & Load Manager','Zone Orchestration']},
  {k:'robot',t:'Robot assigned',s:'Best capable robot',d:'The fleet core picks the best robot for the job, weighing capability, distance, battery and current workload.',m:['Fleet Management System']},
  {k:'route',t:'Route & traffic',s:'No congestion',d:'The robot gets a route. Junctions are reserved ahead of it, and deadlocks are resolved before they form.',m:['Fleet Management System','Workflow Engine']},
  {k:'equipment',t:'Equipment',s:'Doors, lifts, shuttles',d:'Doors open, lifts are called and shuttles are positioned as the robot approaches, so it never waits at a closed door.',m:['Equipment Manager']},
@@ -591,10 +591,10 @@ dl.innerHTML=`<rect x="20" y="100" width="520" height="50" rx="4" fill="var(--ra
 <text x="280" y="180" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--muted)">single-lane aisle</text>
 <g id="dlA"><rect x="-22" y="-14" width="44" height="28" rx="5" fill="var(--ink)"/><rect x="16" y="-6" width="4" height="12" fill="var(--blue)"/><text y="4" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--surface)">A</text></g>
 <g id="dlB"><rect x="-22" y="-14" width="44" height="28" rx="5" fill="var(--muted)"/><rect x="-20" y="-6" width="4" height="12" fill="var(--blue)"/><text y="4" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--surface)">B</text></g>
-<g id="dlWarn" opacity="0"><circle cx="280" cy="125" r="16" fill="none" stroke="var(--warn)" stroke-width="2.5"/><text x="280" y="215" text-anchor="middle" font-family="var(--body)" font-weight="600" font-size="13" fill="var(--warn)">Conflict predicted, ACS re-plans</text></g>`;
+<g id="dlWarn" opacity="0"><circle cx="280" cy="125" r="16" fill="none" stroke="var(--warn)" stroke-width="2.5"/><text x="280" y="215" text-anchor="middle" font-family="var(--body)" font-weight="600" font-size="13" fill="var(--warn)">Conflict predicted, MOS re-plans</text></g>`;
 const gA=dl.querySelector('#dlA'),gB=dl.querySelector('#dlB'),gW=dl.querySelector('#dlWarn');
 const lerp=(a,b,t)=>a+(b-a)*Math.max(0,Math.min(1,t));
-const caps=['Two robots are heading into the same single-lane aisle.','ACS sees the head-on conflict before it happens.','Robot B steps into the side bay and yields.','Robot A passes through.','Robot B continues. No stop, no manual reset.'];
+const caps=['Two robots are heading into the same single-lane aisle.','ANSCER MOS sees the head-on conflict before it happens.','Robot B steps into the side bay and yields.','Robot A passes through.','Robot B continues. No stop, no manual reset.'];
 let dlStart=performance.now(),dlCapI=-1;
 function dlFrame(t){let ax,bx,by=125,w=0,ci;
  if(t<2){ax=lerp(60,200,t/2);bx=lerp(500,360,t/2);ci=0;}
@@ -629,7 +629,7 @@ document.getElementById('dlReplay').onclick=()=>{dlStart=performance.now();if(!r
  document.getElementById('spokes').innerHTML=sp;document.getElementById('nodes').innerHTML=nd;})();
 
 /* ---------- PIO sequence ---------- */
-(function(){const svg=document.getElementById('pio');const cols=[[70,'Robot'],[220,'ACS · PIO'],[370,'Conveyor']];
+(function(){const svg=document.getElementById('pio');const cols=[[70,'Robot'],[220,'MOS · PIO'],[370,'Conveyor']];
  const msgs=[[0,1,'Arrived at port C3'],[1,2,'Load request'],[2,1,'Ready to receive'],[1,0,'Start transfer'],[0,2,'Roller transfer'],[2,1,'Load present (sensor)'],[1,0,'Transfer confirmed · release']];
  let g='';cols.forEach(([x,t])=>{g+=`<rect x="${x-56}" y="8" width="112" height="30" rx="6" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.2"/><text x="${x}" y="28" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">${t}</text><line x1="${x}" x2="${x}" y1="38" y2="330" stroke="var(--line)" stroke-dasharray="4 4"/>`;});
  msgs.forEach(([a,b,t],i)=>{const y=70+i*38,x1=cols[a][0],x2=cols[b][0],dir=x2>x1?1:-1;const last=i===msgs.length-1;

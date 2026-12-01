@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 
-/* Markup of the ANSCER Control System page. The interactive parts (hero simulator, module explorer,
+/* Markup of the ANSCER Material Orchestration System page. The interactive parts (hero simulator, module explorer,
    end-to-end flow, allocation, deadlock, PIO, workflow builder, heatmap, KPIs) are filled in and driven
    by ../_lib/acs-runtime.js, which looks elements up by id, so keep the ids stable. */
 export function AcsContent() {
@@ -10,9 +10,9 @@ export function AcsContent() {
       <header className="hero" id="top">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <div className="eyebrow eb-line">ANSCER Control System</div>
+            <div className="eyebrow eb-line">ANSCER Material Orchestration System</div>
             <h1 className="reveal-h"><span className="w" style={{ "--i": "0" } as CSSProperties}>From</span> <span className="w" style={{ "--i": "1" } as CSSProperties}>material</span> <span className="w" style={{ "--i": "2" } as CSSProperties}>request</span> <span className="w" style={{ "--i": "3" } as CSSProperties}>to</span> <em><span className="w" style={{ "--i": "4" } as CSSProperties}>confirmed</span> <span className="w" style={{ "--i": "5" } as CSSProperties}>delivery.</span></em></h1>
-            <p className="lede rv" style={{ "--d": ".45s" } as CSSProperties}>Orchestrate AMRs, AGVs, production equipment, material handling infrastructure and enterprise systems through one centralized, modular control platform.</p>
+            <p className="lede rv" style={{ "--d": ".45s" } as CSSProperties}>Orchestrate AMRs, AGVs, production equipment, material handling infrastructure and enterprise systems across factories and warehouses through one centralized, modular orchestration platform.</p>
             <div className="cta-row rv" style={{ "--d": ".6s" } as CSSProperties}>
               <Link className="btn btn-hero" href="/contact-us">Book a live demo <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" /></svg></Link>
               <a className="btn btn-hero-ghost" href="#platform">Explore the platform <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M8 2v11M3.5 8.5L8 13l4.5-4.5" /></svg></a>
@@ -20,17 +20,17 @@ export function AcsContent() {
             <p className="hero-note rv" style={{ "--d": ".75s" } as CSSProperties}><i aria-hidden="true" />Mixed fleets of AMRs, AGVs and third-party robots. Built for integration.</p>
           </div>
           <figure className="console rv" id="heroConsole" style={{ margin: "0", "--d": ".25s" } as CSSProperties} aria-label="Interactive simulation: ANSCER pallet robots linking an AS-RS, a production line with conveyors and machines, and a robotic palletiser, on curved lanes with fast doors">
-            <div className="console-bar"><b>ACS / Integrated factory</b><span className="sp run"><span className="tnum clock" id="fClock">0:00:00</span><i aria-hidden="true" /><span id="fState">Running</span></span></div>
+            <div className="console-bar"><b>ANSCER MOS / Integrated operation</b><span className="sp run"><span className="tnum clock" id="fClock">0:00:00</span><i aria-hidden="true" /><span id="fState">Running</span></span></div>
             <div className="console-stats">
               <div><span>Robots</span><b id="fBots" className="tnum">8</b></div>
               <div><span>Moves per hour</span><b id="fRate" className="tnum">–</b></div>
               <div><span>Bypass A</span><b id="fAisle">Open</b><small id="fAisleSub" className="sub" /></div>
             </div>
             <div className="ctabs" role="tablist" aria-label="Simulator views"><button type="button" className="ctab on" id="tFloor" role="tab" aria-selected="true">Live floor</button><button type="button" className="ctab" id="tRep" role="tab" aria-selected="false">Report</button><span className="ctab-note">Plant time runs 12× faster than real time</span></div>
-            <div className="floorwrap" id="floorWrap"><canvas id="floor" aria-label="Plant map. Hover or tap a robot or station for details." /><div className="ftip" id="ftip" hidden /><div className="frep" id="frep" hidden /><div className="fhint" id="fhint" hidden>Try it: block bypass A and watch ACS reroute</div></div>
+            <div className="floorwrap" id="floorWrap"><canvas id="floor" aria-label="Plant map. Hover or tap a robot or station for details." /><div className="ftip" id="ftip" hidden /><div className="frep" id="frep" hidden /><div className="fhint" id="fhint" hidden>Try it: block bypass A and watch MOS reroute</div></div>
             <div className="feedbox"><div className="feed-h"><span>Live events</span><span className="hov">Hover or tap the map for details</span></div><ol className="feed" id="feed" aria-live="off" /></div>
             <div className="fleetlog"><div className="fpanel"><div className="feed-h"><span>Fleet status</span><span className="hov" id="fleetSum" /></div><div className="fleetT" id="fleetT" /></div><div className="fpanel"><div className="feed-h"><span>Operation log</span></div><ol className="oplog" id="opLog" aria-live="off" /></div></div>
-            <div className="mchips" aria-label="ACS modules at work"><span className="mlab">Modules at work</span><span className="mchip" data-m="tom">Transport orders</span><span className="mchip" data-m="eq">Equipment</span><span className="mchip" data-m="pio">PIO monitoring</span><span className="mchip" data-m="mlm">Material &amp; loads</span><span className="mchip" data-m="traffic">Traffic &amp; zones</span><span className="mchip" data-m="energy">Energy</span><span className="mchip" data-m="exc">Exceptions</span></div>
+            <div className="mchips" aria-label="ANSCER MOS modules at work"><span className="mlab">Modules at work</span><span className="mchip" data-m="tom">Transport orders</span><span className="mchip" data-m="eq">Equipment</span><span className="mchip" data-m="pio">PIO monitoring</span><span className="mchip" data-m="mlm">Material &amp; loads</span><span className="mchip" data-m="traffic">Traffic &amp; zones</span><span className="mchip" data-m="energy">Energy</span><span className="mchip" data-m="exc">Exceptions</span></div>
             <div className="console-ctl">
               <div className="ctl-row">
                 <button type="button" className="cbtn on" id="cPause" aria-pressed="false">Pause</button>
@@ -44,7 +44,7 @@ export function AcsContent() {
         </div>
         <div className="wrap eco">
           <p>Connects across your<br />industrial operation</p>
-          <ul aria-label="Systems ACS connects to"><li>MES</li><li>WMS</li><li>ERP</li><li>MCS</li><li>PLC / PIO</li></ul>
+          <ul aria-label="Systems ANSCER MOS connects to"><li>MES</li><li>WMS</li><li>ERP</li><li>MCS</li><li>PLC / PIO</li></ul>
         </div>
       </header>
 
@@ -60,14 +60,14 @@ export function AcsContent() {
               <div className="layer-label">Enterprise systems</div>
               <div className="hosts"><div className="pill">MES</div><div className="pill">WMS</div><div className="pill">ERP</div><div className="pill">MCS</div></div>
               <div className="flowline" aria-hidden="true"><svg viewBox="0 0 12 22"><path className="dash-anim" d="M6 0V22" stroke="var(--blue)" strokeWidth="2" /></svg><svg viewBox="0 0 12 22"><path className="dash-anim rev" d="M6 0V22" stroke="var(--blue)" strokeWidth="2" /></svg><svg viewBox="0 0 12 22"><path className="dash-anim" d="M6 0V22" stroke="var(--blue)" strokeWidth="2" /></svg><svg viewBox="0 0 12 22"><path className="dash-anim rev" d="M6 0V22" stroke="var(--blue)" strokeWidth="2" /></svg></div>
-              <div className="acs-title"><h3>ANSCER Control System (ACS)</h3><span>Unified industrial automation platform</span></div>
+              <div className="acs-title"><h3>ANSCER Material Orchestration System (MOS)</h3><span>Unified factory &amp; warehouse orchestration platform</span></div>
               <div className="modgrid" id="modgrid" />
               <button className="fms" id="fmsBtn" type="button" aria-pressed="false">
                 <b>ANSCER Fleet Management System</b>
                 <span className="caps-row"><span>Allocation</span><span>Routing</span><span>Traffic</span><span>Charging</span><span>Interoperability</span></span>
               </button>
               <div className="flowline" aria-hidden="true"><svg viewBox="0 0 12 22"><path className="dash-anim" d="M6 0V22" stroke="var(--blue)" strokeWidth="2" /></svg><svg viewBox="0 0 12 22"><path className="dash-anim rev" d="M6 0V22" stroke="var(--blue)" strokeWidth="2" /></svg><svg viewBox="0 0 12 22"><path className="dash-anim" d="M6 0V22" stroke="var(--blue)" strokeWidth="2" /></svg></div>
-              <div className="layer-label">Shop floor</div>
+              <div className="layer-label">Shop floor &amp; warehouse</div>
               <div className="floor-row"><div className="pill">AMRs<small>ANSCER + third-party</small></div><div className="pill">AGVs<small>QR-guided and more</small></div><div className="pill">Equipment<small>Machines · conveyors · lifts · shuttles · doors</small></div></div>
             </div>
             <aside className="detail" id="detail" aria-live="polite" />
@@ -78,9 +78,9 @@ export function AcsContent() {
       <section data-alt id="compare">
         <div className="wrap">
           <div className="sec-head">
-            <div className="eyebrow">Why a control system, not just a fleet manager</div>
+            <div className="eyebrow">Why a material orchestration system, not just a fleet manager</div>
             <h2>More than moving robots</h2>
-            <p className="lede">A fleet manager tells robots where to drive. ACS also decides what needs to move, coordinates the equipment at both ends, checks every handover and reports back to production.</p>
+            <p className="lede">A fleet manager tells robots where to drive. ANSCER MOS also decides what needs to move, coordinates the equipment at both ends, checks every handover and reports back to production and warehouse systems.</p>
           </div>
           <div className="ba">
             <figure className="panel ba-side">
@@ -103,8 +103,8 @@ export function AcsContent() {
               <ul className="ba-list"><li>Orders typed or phoned in</li><li>Each robot brand on its own manager</li><li>Handovers assumed, not checked</li><li>No single record of what moved</li></ul>
             </figure>
             <figure className="panel ba-side good">
-              <figcaption><span className="ba-tag ok">With ACS</span><b>One operation</b></figcaption>
-              <svg viewBox="0 0 320 220" role="img" aria-label="After: business systems connect to ACS, which coordinates all robots, equipment and operators">
+              <figcaption><span className="ba-tag ok">With ANSCER MOS</span><b>One operation</b></figcaption>
+              <svg viewBox="0 0 320 220" role="img" aria-label="After: business systems connect to ANSCER MOS, which coordinates all robots, equipment and operators">
                 <g stroke="var(--blue)" strokeWidth="1.5" fill="none">
                   <path className="dash-anim" d="M50 52V92H160" /><path className="dash-anim rev" d="M160 52V96" /><path className="dash-anim" d="M270 52V92H160" />
                   <path className="dash-anim" d="M160 132V150H60V166" /><path className="dash-anim rev" d="M160 132V166" /><path className="dash-anim" d="M160 132V150H270V166" />
@@ -113,7 +113,7 @@ export function AcsContent() {
                   <rect x="15" y="24" width="70" height="28" rx="6" fill="var(--surface)" stroke="var(--line)" /><text x="50" y="42">MES</text>
                   <rect x="125" y="24" width="70" height="28" rx="6" fill="var(--surface)" stroke="var(--line)" /><text x="160" y="42">WMS / ERP</text>
                   <rect x="235" y="24" width="70" height="28" rx="6" fill="var(--surface)" stroke="var(--line)" /><text x="270" y="42">MCS</text>
-                  <rect x="95" y="96" width="130" height="36" rx="8" fill="var(--blue)" /><text x="160" y="119" fill="#fff" fontFamily="var(--display)" fontWeight="800" fontSize="14">ACS</text>
+                  <rect x="95" y="96" width="130" height="36" rx="8" fill="var(--blue)" /><text x="160" y="119" fill="#fff" fontFamily="var(--display)" fontWeight="800" fontSize="14">ANSCER MOS</text>
                   <rect x="15" y="166" width="90" height="28" rx="6" fill="var(--surface)" stroke="var(--line)" /><text x="60" y="184">AMRs + AGVs</text>
                   <rect x="115" y="166" width="90" height="28" rx="6" fill="var(--surface)" stroke="var(--line)" /><text x="160" y="184">Equipment</text>
                   <rect x="225" y="166" width="90" height="28" rx="6" fill="var(--surface)" stroke="var(--line)" /><text x="270" y="184">Operators</text>
@@ -125,7 +125,7 @@ export function AcsContent() {
           <h3 style={{ margin: "36px 0 14px" }}>Capability by capability</h3>
           <div className="scroll-x">
             <table className="cmp">
-              <thead><tr><th scope="col">Capability</th><th scope="col">Typical fleet manager</th><th scope="col" className="us">ANSCER Control System</th></tr></thead>
+              <thead><tr><th scope="col">Capability</th><th scope="col">Typical fleet manager</th><th scope="col" className="us">ANSCER Material Orchestration System</th></tr></thead>
               <tbody>
                 <tr><th scope="row">Robot allocation, routing, traffic, charging</th><td><span className="yes">Yes</span></td><td className="us"><span className="yes">Yes</span> Fleet Management System core</td></tr>
                 <tr><th scope="row">Deadlock resolution and mixed fleets (AMR + AGV + third-party)</th><td><span className="part">Often one brand</span></td><td className="us"><span className="yes">Yes</span> heterogeneous fleets, VDA 5050</td></tr>
@@ -148,7 +148,7 @@ export function AcsContent() {
           <div className="sec-head">
             <div className="eyebrow">How it works</div>
             <h2>One transport job, end to end</h2>
-            <p className="lede">ACS decides what moves and when, based on material availability, production demand, destination readiness, priority, robot capability and equipment constraints. Follow one job from request to confirmation.</p>
+            <p className="lede">ANSCER MOS decides what moves and when, based on material availability, production demand, destination readiness, priority, robot capability and equipment constraints. Follow one job from request to confirmation.</p>
           </div>
           <div className="e2e-track" id="e2eTrack" role="tablist" aria-label="Transport job stages"><div className="e2e-progress" id="e2eProg" /></div>
           <div className="e2e-detail" id="e2eDetail" aria-live="polite" />
@@ -172,7 +172,7 @@ export function AcsContent() {
             </div>
             <div className="panel">
               <div className="panel-h"><h3>Deadlock resolution in a narrow aisle</h3><button className="chip" id="dlReplay" type="button">Replay</button></div>
-              <svg className="svgbox" id="deadlock" viewBox="0 0 560 250" role="img" aria-label="Animation: two robots meet head-on in a single-lane aisle; ACS moves one into a side bay so the other can pass" />
+              <svg className="svgbox" id="deadlock" viewBox="0 0 560 250" role="img" aria-label="Animation: two robots meet head-on in a single-lane aisle; ANSCER MOS moves one into a side bay so the other can pass" />
               <p className="note" id="dlCaption" style={{ marginTop: "10px" }} aria-live="polite">Two robots are heading into the same single-lane aisle.</p>
             </div>
           </div>
@@ -180,7 +180,7 @@ export function AcsContent() {
             <div className="panel">
               <div className="panel-h"><h3>Energy management</h3></div>
               <svg className="chart" id="chgChart" viewBox="0 0 400 210" role="img" aria-label="Battery level over an eight-hour shift: opportunistic charging keeps robots between about 60 and 90 percent, run-until-empty drops to 20 percent and leaves the floor" />
-              <div className="keys" style={{ marginTop: "6px" }}><span><i style={{ background: "var(--blue)" }} />ACS opportunistic</span><span><i style={{ background: "var(--bad)" }} />Run until empty</span></div>
+              <div className="keys" style={{ marginTop: "6px" }}><span><i style={{ background: "var(--blue)" }} />MOS opportunistic</span><span><i style={{ background: "var(--bad)" }} />Run until empty</span></div>
             </div>
             <div className="panel">
               <h3>Traffic coordination</h3>
@@ -196,7 +196,7 @@ export function AcsContent() {
             <div className="panel">
               <h3>Mixed, heterogeneous fleets</h3>
               <svg className="svgbox" viewBox="0 0 300 150" aria-hidden="true">
-                <circle cx="150" cy="75" r="30" fill="var(--blue-soft)" stroke="var(--blue)" strokeWidth="1.5" /><text x="150" y="80" textAnchor="middle" fontFamily="var(--display)" fontWeight="800" fontSize="15" fill="var(--ink)">ACS</text>
+                <circle cx="150" cy="75" r="30" fill="var(--blue-soft)" stroke="var(--blue)" strokeWidth="1.5" /><text x="150" y="80" textAnchor="middle" fontFamily="var(--display)" fontWeight="800" fontSize="15" fill="var(--ink)">MOS</text>
                 <g stroke="var(--blue)" strokeWidth="1.5" fill="none"><path className="dash-anim" d="M120 65L60 35" /><path className="dash-anim rev" d="M180 65L240 35" /><path className="dash-anim" d="M120 85L60 115" /><path className="dash-anim rev" d="M180 85L240 115" /></g>
                 <g fontFamily="var(--body)" fontSize="10.5" fontWeight="600" fill="var(--ink)" textAnchor="middle">
                   <rect x="14" y="20" width="92" height="28" rx="6" fill="var(--surface)" stroke="var(--line)" /><text x="60" y="38">ANSCER AMR</text>
@@ -216,25 +216,25 @@ export function AcsContent() {
           <div className="sec-head">
             <div className="eyebrow">Industrial integration framework</div>
             <h2>Robots, machines and host systems in one conversation</h2>
-            <p className="lede">ACS talks to production machines, conveyors, lifts, shuttles and automatic doors on the floor, and to MES, WMS, ERP and MCS above it. PIO Monitoring checks every handover, so a load is only marked transferred when both sides confirm it.</p>
+            <p className="lede">ANSCER MOS talks to production machines, conveyors, lifts, shuttles and automatic doors on the floor, and to MES, WMS, ERP and MCS above it. PIO Monitoring checks every handover, so a load is only marked transferred when both sides confirm it.</p>
           </div>
           <div className="split" style={{ gridTemplateColumns: "1fr 1fr" }}>
             <div className="panel scroll-x">
               <div className="panel-h"><h3>Integration map</h3><span className="note">Host Integration · Equipment Manager</span></div>
-              <svg className="hub" viewBox="0 0 640 460" role="img" aria-label="ACS at the center, connected above to MES, WMS, ERP and MCS, and below to production machines, conveyors, lifts, shuttles, automatic doors and robots">
+              <svg className="hub" viewBox="0 0 640 460" role="img" aria-label="ANSCER MOS at the center, connected above to MES, WMS, ERP and MCS, and below to production machines, conveyors, lifts, shuttles, automatic doors and robots">
                 <g id="spokes" strokeWidth="2" fill="none" />
                 <circle cx="320" cy="230" r="70" fill="var(--blue-soft)" stroke="var(--blue)" strokeWidth="1.5" />
                 <circle cx="320" cy="230" r="52" fill="var(--surface)" stroke="var(--line)" />
-                <text x="320" y="230" textAnchor="middle" fontFamily="var(--display)" fontWeight="800" fontSize="30" fill="var(--ink)">ACS</text>
+                <text x="320" y="230" textAnchor="middle" fontFamily="var(--display)" fontWeight="800" fontSize="30" fill="var(--ink)">MOS</text>
                 <text x="320" y="250" textAnchor="middle" fontFamily="var(--mono)" fontSize="9.5" fill="var(--muted)" letterSpacing="1">ORCHESTRATION</text>
                 <text x="20" y="26" fontFamily="var(--mono)" fontSize="10.5" fill="var(--muted)" letterSpacing="1.5">ENTERPRISE</text>
-                <text x="20" y="446" fontFamily="var(--mono)" fontSize="10.5" fill="var(--muted)" letterSpacing="1.5">SHOP FLOOR</text>
+                <text x="20" y="446" fontFamily="var(--mono)" fontSize="10.5" fill="var(--muted)" letterSpacing="1.5">SHOP FLOOR &amp; WAREHOUSE</text>
                 <g id="nodes" />
               </svg>
             </div>
             <div className="panel">
               <div className="panel-h"><h3>PIO handover at a conveyor</h3></div>
-              <svg className="svgbox seq" id="pio" viewBox="0 0 440 340" role="img" aria-label="Sequence diagram of a load handover between a robot, ACS PIO Monitoring and a conveyor" />
+              <svg className="svgbox seq" id="pio" viewBox="0 0 440 340" role="img" aria-label="Sequence diagram of a load handover between a robot, ANSCER MOS PIO Monitoring and a conveyor" />
             </div>
           </div>
         </div>
@@ -309,8 +309,8 @@ export function AcsContent() {
         <div className="wrap">
           <div className="sec-head">
             <div className="eyebrow">Outcomes</div>
-            <h2>What ACS is built to improve</h2>
-            <p className="lede">Eight results ACS is designed to deliver on the factory floor.</p>
+            <h2>What ANSCER MOS is built to improve</h2>
+            <p className="lede">Eight results ANSCER Material Orchestration System is designed to deliver across factories and warehouses.</p>
           </div>
           <div className="outs">
             <div className="out"><svg viewBox="0 0 40 40" fill="none" stroke="var(--blue)" strokeWidth="2"><path d="M4 30h32" /><path d="M6 24c6-10 10-10 14-4s8 6 14-6" /><circle cx="34" cy="14" r="2.5" fill="var(--blue)" /></svg><h3>Production continuity</h3><p>Materials arrive when the line needs them, so production doesn&apos;t wait.</p></div>
@@ -372,13 +372,13 @@ export function AcsContent() {
             <p className="lede">Can&apos;t find your answer? <Link href="/contact-us">Talk to our experts</Link>.</p>
           </div>
           <div className="faq">
-            <details open><summary>How is ACS different from ANSCER FMS?</summary><p>The ANSCER Fleet Management System is the foundation of ACS. It handles robot allocation, routing, traffic, charging and interoperability. ACS adds ten modules on top for transport orders, materials, workflows, equipment, zones, exceptions, host integration, transfer verification, dashboards and analytics.</p></details>
-            <details><summary>Can ACS control robots from other manufacturers?</summary><p>Yes. ACS runs heterogeneous fleets of AMRs and AGVs, including third-party robots through supported standard interfaces such as VDA 5050.</p></details>
-            <details><summary>Which business systems does ACS connect to?</summary><p>Host Integration connects ACS to MES, WMS, ERP and MCS through supported communication interfaces. Requests come in and status and completion go back automatically.</p></details>
-            <details><summary>Which equipment can ACS coordinate?</summary><p>Production machines, conveyors, lifts, shuttles, automatic doors and other automation equipment, through the Equipment Manager. PIO Monitoring verifies each load handover.</p></details>
+            <details open><summary>How is ANSCER Material Orchestration System different from ANSCER FMS?</summary><p>The ANSCER Fleet Management System is the foundation of ANSCER Material Orchestration System (MOS). It handles robot allocation, routing, traffic, charging and interoperability. ANSCER MOS adds ten modules on top for transport orders, materials, workflows, equipment, zones, exceptions, host integration, transfer verification, dashboards and analytics.</p></details>
+            <details><summary>Can ANSCER MOS control robots from other manufacturers?</summary><p>Yes. ANSCER MOS runs heterogeneous fleets of AMRs and AGVs, including third-party robots through supported standard interfaces such as VDA 5050.</p></details>
+            <details><summary>Which business systems does ANSCER MOS connect to?</summary><p>Host Integration connects ANSCER MOS to MES, WMS, ERP and MCS through supported communication interfaces. Requests come in and status and completion go back automatically.</p></details>
+            <details><summary>Which equipment can ANSCER MOS coordinate?</summary><p>Production machines, conveyors, lifts, shuttles, automatic doors and other automation equipment, through the Equipment Manager. PIO Monitoring verifies each load handover.</p></details>
             <details><summary>Do we need custom software for our processes?</summary><p>Usually not. The Workflow Engine and business application layer let customer-specific workflows, material handling rules and storage buffers be configured, which keeps custom development to a minimum.</p></details>
             <details><summary>Does anything need to be installed on operator PCs?</summary><p>No. The interface is web-based and works in any modern web browser.</p></details>
-            <details><summary>Is ACS cloud or on-premise?</summary><p>Both. ACS can run on a server at your site, on your plant network, or be hosted in the cloud. Licensing and hosting are quoted per project, so <Link href="/contact-us">contact our team</Link> for a proposal.</p></details>
+            <details><summary>Is ANSCER MOS cloud or on-premise?</summary><p>Both. ANSCER MOS can run on a server at your site, on your facility network, or be hosted in the cloud. Licensing and hosting are quoted per project, so <Link href="/contact-us">contact our team</Link> for a proposal.</p></details>
           </div>
         </div>
       </section>
@@ -387,8 +387,8 @@ export function AcsContent() {
         <div className="wrap final-grid" style={{ gridTemplateColumns: "1fr", maxWidth: "820px", textAlign: "center" }}>
           <div style={{ display: "grid", gap: "18px", justifyItems: "center" }}>
             <div className="eyebrow">Next step</div>
-            <h2>See ACS run your material flow</h2>
-            <p className="lede">Share your layout, your material moves and the equipment involved. We will show how ACS would orchestrate them, from request to confirmed delivery, in a live session.</p>
+            <h2>See ANSCER MOS run your material flow</h2>
+            <p className="lede">Share your layout, your material moves and the equipment involved. We will show how ANSCER Material Orchestration System would orchestrate them, from request to confirmed delivery, in a live session.</p>
             <div className="cta-row" style={{ justifyContent: "center" }}><Link className="btn btn-primary" href="/contact-us">Book a live demo</Link><Link className="btn btn-outline-light" href="/contact-us">Talk to our experts</Link></div>
           </div>
         </div>
