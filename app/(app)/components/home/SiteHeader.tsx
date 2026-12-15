@@ -24,6 +24,7 @@ const softwareLinks: NavDropdownLink[] = [
   { label: "Fleet Management", href: "/software-solutions" },
   { label: "ACS", href: "/software-solutions/material-orchestration-system" },
   { label: "Pallet Buffer", href: "/software-solutions/pallet-buffer" },
+  { label: "simstudio", href: "/software-solutions/fleet-simulator" },
 ];
 
 const companyLinks: NavDropdownLink[] = [
