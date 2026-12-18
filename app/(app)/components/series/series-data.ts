@@ -340,7 +340,7 @@ export const seriesPages: Record<string, SeriesPageData> = {
           {
             label: "Dimensions",
             value: "2050 * 1000 * 1500 mm",
-            imperial: "80.71 * 41.34 * 59.06 in",
+            imperial: "80.70 * 39.37 * 59.05 in",
           },
           { label: "Max speed", value: "1.2 m/s", imperial: "2.68 mph" },
           {
@@ -413,8 +413,8 @@ export const seriesPages: Record<string, SeriesPageData> = {
         specs: [
           {
             label: "Dimensions",
-            value: "2150 * 1050 * 1500 mm",
-            imperial: "84.65 * 41.33 * 59.05 in",
+            value: "2050 * 1000 * 1500 mm",
+            imperial: "80.70 * 39.37 * 59.05 in",
           },
           { label: "Max speed", value: "1.2 m/s", imperial: "2.68 mph" },
           {

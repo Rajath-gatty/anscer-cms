@@ -1310,8 +1310,8 @@ export const productDetails: Record<string, ProductDetailData> = {
       { label: "Safety Scanners", value: "Pld cat. 3 Safety Scanners" },
       {
         label: "Dimensions",
-        value: "2050 * 1050 * 1500 mm",
-        imperial: "80.71 * 41.34 * 59.06 in",
+        value: "2050 * 1000 * 1500 mm",
+        imperial: "80.70 * 39.37 * 59.05 in",
       },
       { label: "Type of Payload", value: "Open Pallet" },
       { label: "Max Speed", value: "1.2 m/s", imperial: "2.68 mph" },
@@ -1768,8 +1768,8 @@ export const productDetails: Record<string, ProductDetailData> = {
       { label: "Safety Scanners", value: "Pld cat. 3 Safety Scanners" },
       {
         label: "Dimensions",
-        value: "2150 * 1050 * 1500 mm",
-        imperial: "84.65 * 41.33 * 59.05 in",
+        value: "2050 * 1000 * 1500 mm",
+        imperial: "80.70 * 39.37 * 59.05 in",
       },
       { label: "Type of Payload", value: "Trolley, Carts" },
       { label: "Max Speed", value: "1.2 m/s", imperial: "2.68 mph" },

@@ -32,7 +32,13 @@ const nextConfig: NextConfig = {
     ],
   },
   async redirects() {
-    return seriesRedirects.map((r) => ({ ...r, permanent: true }));
+    return [
+      ...seriesRedirects,
+      {
+        source: "/software-solutions/acs",
+        destination: "/software-solutions/material-orchestration-system",
+      },
+    ].map((r) => ({ ...r, permanent: true }));
   },
 };
 
