@@ -22,8 +22,9 @@ type NavDropdownLink = {
 
 const softwareLinks: NavDropdownLink[] = [
   { label: "Fleet Management", href: "/software-solutions" },
-  { label: "ACS", href: "/software-solutions/acs" },
+  { label: "ACS", href: "/software-solutions/material-orchestration-system" },
   { label: "Pallet Buffer", href: "/software-solutions/pallet-buffer" },
+  { label: "simstudio", href: "/software-solutions/fleet-simulator" },
 ];
 
 const companyLinks: NavDropdownLink[] = [
@@ -290,12 +291,17 @@ function RobotsDropdown({ active }: { active: boolean }) {
         href="/products"
         onMouseEnter={() => setOpen(true)}
         onClick={() => setOpen((o) => !o)}
-        className={`relative cursor-pointer font-montserrat flex h-[60px] items-center px-0 transition-colors duration-200 hover:text-[#005ead] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[3px] after:bg-[#005ead] after:transition-transform after:duration-200 after:origin-bottom after:scale-x-0 hover:after:scale-x-100 ${open || active
+        className={`relative cursor-pointer font-montserrat flex h-[60px] items-center gap-1 px-0 transition-colors duration-200 hover:text-[#005ead] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[3px] after:bg-[#005ead] after:transition-transform after:duration-200 after:origin-bottom after:scale-x-0 hover:after:scale-x-100 ${open || active
           ? "font-bold text-[#005ead] after:scale-x-100"
           : "text-[#2f2f2f]"
           }`}
       >
         Robots
+        <ChevronDown
+          aria-hidden="true"
+          className={`size-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          strokeWidth={2}
+        />
       </Link>
       <div
         className={`absolute left-1/2 top-[60px] z-50 w-[400px] -translate-x-1/2 rounded-xl bg-white shadow-[0_18px_45px_rgba(1,31,64,.22)] transition-[opacity,visibility,transform] duration-200 ${open
@@ -402,7 +408,7 @@ function NavDropdown({
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Close when clicking outside the dropdown
+  // Close when clicking outside the dropdown or pressing Escape
   useEffect(() => {
     if (!open) return;
     function handleOutside(e: MouseEvent) {
@@ -413,16 +419,30 @@ function NavDropdown({
         setOpen(false);
       }
     }
+    function handleEscape(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpen(false);
+    }
     document.addEventListener("mousedown", handleOutside);
-    return () => document.removeEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
   }, [open]);
 
   return (
-    <div ref={containerRef} className="relative flex h-[60px] items-center">
+    <div
+      ref={containerRef}
+      className="relative flex h-[60px] items-center"
+      onMouseLeave={() => setOpen(false)}
+    >
       <button
         type="button"
         aria-expanded={open}
-        onClick={() => setOpen((o) => !o)}
+        onMouseEnter={() => setOpen(true)}
+        // Hover already opens it, so a click only opens (never closes) to avoid
+        // the menu snapping shut under the cursor. Keyboard users close via Escape.
+        onClick={() => setOpen(true)}
         className={`relative font-montserrat cursor-pointer flex h-[60px] items-center gap-1 px-0 transition-colors duration-200 hover:text-[#005ead] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[3px] after:bg-[#005ead] after:transition-transform after:duration-200 after:origin-bottom after:scale-x-0 hover:after:scale-x-100 ${open || active ? "font-bold text-[#005ead]" : "text-[#2f2f2f]"
           }`}
       >
